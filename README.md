@@ -7,7 +7,7 @@ On first run, `main.py` automatically downloads and configures the official Linu
 ## Requirements
 
 - **Linux** with **Python 3.12+** (required by [`ldn`](https://github.com/kinnay/LDN))
-- **Wi-Fi adapter** supporting monitor mode + frame injection (e.g. MediaTek `mt7921e`/`mt76` or Realtek)
+- **Wi-Fi adapter** supporting monitor mode + frame injection (e.g. MediaTek `mt7921e`/`mt76` or some Realtek. Intel Wi-Fi chips aren't supported)
 - **Switch 1 `prod.keys`** (put in: `switch/prod.keys`)
 - **A friend's NSA ID** (You need a logged Nintendo Account on your Switch with AT LEAST one friend already cached on it)
 

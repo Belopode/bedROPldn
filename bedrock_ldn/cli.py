@@ -107,6 +107,14 @@ def configure_logging(verbose: bool) -> None:
         logging.getLogger("ldn").setLevel(logging.WARNING)
 
 
+def _iter_leaf_exceptions(exc: BaseException):
+    if isinstance(exc, BaseExceptionGroup):
+        for sub in exc.exceptions:
+            yield from _iter_leaf_exceptions(sub)
+    else:
+        yield exc
+
+
 def run_cli(
     argv: list[str] | None = None,
     *,
@@ -120,8 +128,13 @@ def run_cli(
         trio.run(lambda: run_host(config_from_args(args), network_factory=network_factory))
     except KeyboardInterrupt:
         pass
+    except BaseExceptionGroup as group:
+        log = logging.getLogger("bedrock_ldn")
+        for sub in _iter_leaf_exceptions(group):
+            log.error("%s: %s", type(sub).__name__, sub, exc_info=args.verbose)
+        sys.exit(1)
     except Exception as exc:
-        logging.getLogger("bedrock_ldn").error("%s", exc)
+        logging.getLogger("bedrock_ldn").error("%s: %s", type(exc).__name__, exc, exc_info=args.verbose)
         sys.exit(1)
 
 
