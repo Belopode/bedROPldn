@@ -56,3 +56,5 @@ sudo -E .venv/bin/python main.py --nsa-id 0123456789abcdef --no-server --port 19
 ```
 
 On your Switch, open **Minecraft**, press **Y** (**Local Network**), then go to **Play → Friends** to join.
+
+After joining, quit world to install bedROP.
