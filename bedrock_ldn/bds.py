@@ -240,6 +240,7 @@ class BedrockServer:
         if not self._proc or not self._proc.stdout:
             return
         stdout = self._proc.stdout
+        in_transport_banner = False
         while True:
             line = await trio.to_thread.run_sync(stdout.readline, abandon_on_cancel=True)
             if not line:
@@ -250,7 +251,16 @@ class BedrockServer:
                 continue
             if self._verbose:
                 logger.debug("[BDS] %s", text)
-            elif any(marker in text for marker in _BDS_LOG_MARKERS):
+                continue
+            # BDS 1.26.x logs a harmless deprecation banner for transport=raknet (required for LDN)
+            if "TRANSPORT TYPE ERROR" in text:
+                in_transport_banner = True
+                continue
+            if in_transport_banner:
+                if "==========" in text:
+                    in_transport_banner = False
+                continue
+            if any(marker in text for marker in _BDS_LOG_MARKERS):
                 logger.info("[BDS] %s", text)
 
     def stop(self) -> None:
