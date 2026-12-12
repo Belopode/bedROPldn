@@ -55,6 +55,6 @@ sudo -E .venv/bin/python main.py --nsa-id 0123456789abcdef --bds-version latest
 sudo -E .venv/bin/python main.py --nsa-id 0123456789abcdef --no-server --port 19132
 ```
 
-On your Switch, open **Minecraft**, press **Y**, select **Local Wireless**, then go to **Play**. Tap the LDN world to join.
+On your Switch, open **Minecraft**, press **Y**, select **Local Wireless**, then go to **Play**. Tap the LDN world to join. (download resource pack when joining)
 
 After joining, quit world to install bedROP.
