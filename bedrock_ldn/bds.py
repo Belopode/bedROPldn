@@ -194,7 +194,7 @@ class BedrockServer:
     """Managed Bedrock Dedicated Server child process."""
 
     def __init__(self, server_dir: Path, *, verbose: bool = False):
-        self._dir = server_dir
+        self._dir = server_dir.resolve()
         self._verbose = verbose
         self._proc: subprocess.Popen[str] | None = None
         self.version: str | None = None
