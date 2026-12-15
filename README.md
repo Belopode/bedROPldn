@@ -1,5 +1,8 @@
 # bedROPldn
 
+> [!NOTE]
+> If needed, you can use [`LocalVersionMatch`](https://github.com/Belopode/LocalVersionMatch) to update  Minecraft to the recommended version (1.26.62).
+
 Host a Minecraft Server hosting the [`bedROP`](https://github.com/falsidge/bedROP) exploit over Nintendo Switch / Switch 2 local wireless (**LDN**).
 
 On first run, `main.py` automatically downloads and configures the official Linux Bedrock Dedicated Server in `server/` and copies the world (and any bundled packs) from `save/` into it.
