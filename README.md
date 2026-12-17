@@ -58,3 +58,9 @@ sudo -E .venv/bin/python main.py --nsa-id 0123456789abcdef --no-server --port 19
 On your Switch, open **Minecraft**, press **Y**, select **Local Wireless**, then go to **Play**. Tap the LDN world to join. (download resource pack when joining)
 
 After joining, quit world to install bedROP.
+
+## Credits
+
+- [kinnay/LDN](https://github.com/kinnay/LDN)
+- [falsidge/bedROP](https://github.com/falsidge/bedROP)
+- [samuelthomas2774/nxapi](https://github.com/samuelthomas2774/nxapi)
