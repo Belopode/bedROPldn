@@ -51,9 +51,6 @@ Common options:
 # Switch 1 (protocol 1) on channel 11 with a custom world name
 sudo -E .venv/bin/python main.py --nsa-id 0123456789abcdef --phy phy0 --protocol 1 --channel 11 --world "My World"
 
-# Use the latest Linux BDS release instead of the default 1.26.62.1
-sudo -E .venv/bin/python main.py --nsa-id 0123456789abcdef --bds-version latest
-
 # Attach to an already-running Bedrock server instead of auto-launching BDS
 sudo -E .venv/bin/python main.py --nsa-id 0123456789abcdef --no-server --port 19132
 ```
